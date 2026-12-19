@@ -1,0 +1,17 @@
+{
+  "name": "@fog-mode/service-journey-api",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/app.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx src/local-server.ts"
+  },
+  "dependencies": {
+    "@fog-mode/api-types": "1.0.0",
+    "@fog-mode/core": "1.0.0",
+    "@fog-mode/sim": "1.0.0",
+    "@fog-mode/shared": "1.0.0"
+  }
+}

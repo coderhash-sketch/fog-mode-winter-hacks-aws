@@ -1,0 +1,45 @@
+openapi: 3.1.0
+info:
+  title: Fog Mode API
+  version: 1.0.0
+  description: Probabilistic connection-risk decision engine REST API (RFC 7807 errors, Cognito JWT auth).
+paths:
+  /journeys:
+    get:
+      summary: List journeys for the authenticated user (or all in demo mode)
+      responses:
+        '200': { description: Journey list }
+    post:
+      summary: Create and begin monitoring a two-leg journey
+      responses:
+        '201': { description: Created journey with initial verdict }
+        '400': { description: RFC 7807 validation problem details }
+  /journeys/{id}:
+    get:
+      summary: Get journey status, P(survive), confidence, alternatives, and station topology
+      responses:
+        '200': { description: Journey detail }
+        '403': { description: Cross-user access forbidden }
+        '404': { description: Not found }
+    patch:
+      summary: Update accessibility profile, lift outage override, platform change, or S14 manual override
+    delete:
+      summary: Stop monitoring and remove from watch index
+  /journeys/{id}/audit:
+    get:
+      summary: Retrieve immutable decision audit trail for a journey
+  /journeys/{id}/what-if:
+    post:
+      summary: Run counterfactual comparison across delay, staleness, fog, hold, and lift parameters
+  /sim/scenarios/{name}/run:
+    post:
+      summary: Deterministically replay named scenario S1–S14 or FOG-IN with optional fault injection
+  /sim/benchmarks:
+    get:
+      summary: Run seeded calibration & baseline benchmark (Fog Mode vs B0–B3)
+  /telemetry:
+    get:
+      summary: Fetch CloudWatch-style freshness, latency, SNS, DLQ, and pipeline trace metrics
+  /dynamodb/items:
+    get:
+      summary: Inspect single-table DynamoDB items (PK, SK, GSIs, TTL)

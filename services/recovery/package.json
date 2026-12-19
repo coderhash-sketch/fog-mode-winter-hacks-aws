@@ -1,0 +1,8 @@
+{
+  "name": "@fog-mode/service-recovery",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/handler.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": { "@fog-mode/api-types": "1.0.0", "@fog-mode/core": "1.0.0", "@fog-mode/shared": "1.0.0" }
+}

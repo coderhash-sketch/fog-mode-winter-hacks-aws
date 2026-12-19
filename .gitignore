@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds & caches
+dist/
+web/dist/
+.vite/
+.vercel/
+*.tsbuildinfo
+
+# AWS CDK synthesis outputs & LocalStack volumes
+cdk.out/
+infra/cdk.out/
+infra/cdk.out.*/
+.localstack/
+
+# Environment & secrets — NEVER commit real credentials!
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+aws-credentials*
+
+# Logs & OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

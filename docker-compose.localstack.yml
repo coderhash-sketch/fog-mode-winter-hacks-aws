@@ -1,0 +1,20 @@
+# LocalStack AWS-compatible local testing environment for Fog Mode (RUNTIME_MODE=LOCAL_AWS).
+# IMPORTANT: LocalStack is a LOCAL testing simulator — NOT real AWS cloud deployment.
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: fog-mode-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=dynamodb,events,sqs,sns,cloudwatch,s3,lambda,iam
+      - AWS_DEFAULT_REGION=ap-south-1
+      - DEBUG=0
+      - PERSISTENCE=1
+    volumes:
+      - "./.localstack:/var/lib/localstack"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12

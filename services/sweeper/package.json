@@ -1,0 +1,8 @@
+{
+  "name": "@fog-mode/service-sweeper",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/handler.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": { "@fog-mode/shared": "1.0.0" }
+}

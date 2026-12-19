@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.light,
+html[data-theme='light'] {
+  --bg-main: #f7f9fc;
+  --bg-elevated: #f0f4f8;
+  --bg-card: #ffffff;
+  --bg-card-translucent: rgba(255, 255, 255, 0.96);
+  --bg-card-strong: #ffffff;
+  --bg-input: #ffffff;
+  --text-primary: #172b4d;
+  --text-secondary: #42546a;
+  --text-muted: #61738a;
+  --border-color: #d5dfeb;
+  --border-subtle: #e1e8f0;
+  --brand: #2563eb;
+  --normal: #0891b2;
+  --warning: #b45309;
+  --critical: #be123c;
+  --alternative: #7c3aed;
+  --success: #15803d;
+  --shadow-card: 0 1px 3px rgba(23, 43, 77, 0.05), 0 8px 24px -16px rgba(23, 43, 77, 0.12);
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --grid-line: rgba(23, 43, 77, 0.025);
+  color-scheme: light;
+}
+
+html.dark,
+html[data-theme='dark'] {
+  --bg-main: #070d18;
+  --bg-elevated: #0c1526;
+  --bg-card: #101b2b;
+  --bg-card-translucent: rgba(16, 27, 43, 0.86);
+  --bg-card-strong: rgba(12, 21, 38, 0.94);
+  --bg-input: rgba(5, 10, 20, 0.72);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #26364b;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --brand: #3b82f6;
+  --normal: #22d3ee;
+  --warning: #fbbf24;
+  --critical: #fb7185;
+  --alternative: #a78bfa;
+  --success: #34d399;
+  --shadow-card: 0 10px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --header-bg: rgba(7, 13, 24, 0.9);
+  --grid-line: rgba(255, 255, 255, 0.025);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(37, 99, 235, 0.28) transparent;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background-color: var(--bg-card-translucent);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    color: var(--text-primary);
+    @apply rounded-2xl;
+  }
+
+  .glass-panel-strong {
+    background-color: var(--bg-card-strong);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    color: var(--text-primary);
+    @apply rounded-2xl;
+  }
+
+  .glass-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    @apply rounded-xl transition-all duration-150;
+  }
+
+  .glass-card:hover {
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--border-color));
+  }
+
+  .enterprise-surface {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    color: var(--text-primary);
+    @apply rounded-2xl;
+  }
+
+  .enterprise-muted {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    @apply rounded-xl;
+  }
+
+  .hud-label {
+    color: var(--text-muted);
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.14em];
+  }
+
+  .btn-primary {
+    background-color: var(--brand);
+    border: 1px solid var(--brand);
+    color: #ffffff;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-150 hover:opacity-95 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-blue-500/40;
+  }
+
+  .btn-cyber {
+    background-color: color-mix(in srgb, var(--brand) 10%, var(--bg-card));
+    border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent);
+    color: var(--brand);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-blue-500/40;
+  }
+
+  .btn-cyber:hover {
+    background-color: color-mix(in srgb, var(--brand) 18%, var(--bg-card));
+  }
+
+  .btn-ghost {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/30;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .btn-danger {
+    background-color: color-mix(in srgb, var(--critical) 10%, var(--bg-card));
+    border: 1px solid color-mix(in srgb, var(--critical) 40%, transparent);
+    color: var(--critical);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-150;
+  }
+
+  .btn-danger:hover {
+    background-color: color-mix(in srgb, var(--critical) 18%, var(--bg-card));
+  }
+
+  .theme-input {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    @apply rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/25;
+  }
+
+  .theme-input:focus {
+    border-color: var(--brand);
+  }
+}
+
+/* Light mode readability bridge for existing Tailwind slate/white utilities inside non-3D surfaces */
+html.light main .text-white:not(.preserve-dark *):not(.btn-primary):not(.keep-white),
+html.light aside .text-white:not(.preserve-dark *):not(.btn-primary):not(.keep-white) {
+  color: #172b4d !important;
+}
+html.light main .text-slate-100:not(.preserve-dark *),
+html.light main .text-slate-200:not(.preserve-dark *),
+html.light aside .text-slate-100:not(.preserve-dark *),
+html.light aside .text-slate-200:not(.preserve-dark *) {
+  color: #1e293b !important;
+}
+html.light main .text-slate-300:not(.preserve-dark *),
+html.light aside .text-slate-300:not(.preserve-dark *) {
+  color: #42546a !important;
+}
+html.light main .text-slate-400:not(.preserve-dark *),
+html.light aside .text-slate-400:not(.preserve-dark *) {
+  color: #61738a !important;
+}
+html.light main .text-slate-500:not(.preserve-dark *),
+html.light aside .text-slate-500:not(.preserve-dark *) {
+  color: #61738a !important;
+}
+html.light main .text-cyan-neon:not(.preserve-dark *),
+html.light aside .text-cyan-neon:not(.preserve-dark *) {
+  color: #0891b2 !important;
+}
+html.light main .text-amber-300:not(.preserve-dark *),
+html.light main .text-amber-400:not(.preserve-dark *),
+html.light aside .text-amber-300:not(.preserve-dark *),
+html.light aside .text-amber-400:not(.preserve-dark *) {
+  color: #b45309 !important;
+}
+html.light main .text-emerald-300:not(.preserve-dark *),
+html.light main .text-emerald-400:not(.preserve-dark *),
+html.light aside .text-emerald-300:not(.preserve-dark *),
+html.light aside .text-emerald-400:not(.preserve-dark *) {
+  color: #15803d !important;
+}
+html.light main .text-rose-400:not(.preserve-dark *),
+html.light main .text-risk:not(.preserve-dark *),
+html.light aside .text-rose-400:not(.preserve-dark *),
+html.light aside .text-risk:not(.preserve-dark *) {
+  color: #be123c !important;
+}
+html.light main .text-violet-200:not(.preserve-dark *),
+html.light main .text-violet-300:not(.preserve-dark *),
+html.light header .text-violet-200,
+html.light header .text-violet-300,
+html.light aside .text-violet-200:not(.preserve-dark *),
+html.light aside .text-violet-300:not(.preserve-dark *) {
+  color: #7c3aed !important;
+}
+html.light main .bg-black\/40:not(.preserve-dark *),
+html.light main .bg-black\/50:not(.preserve-dark *),
+html.light main .bg-\[\#050C1B\]\/80:not(.preserve-dark *) {
+  background-color: #f0f4f8 !important;
+  color: #172b4d !important;
+  border-color: #d5dfeb !important;
+}
+html.light main .bg-white\/\[0\.02\]:not(.preserve-dark *),
+html.light main .bg-white\/\[0\.03\]:not(.preserve-dark *),
+html.light main .bg-white\/5:not(.preserve-dark *),
+html.light aside .bg-white\/\[0\.03\]:not(.preserve-dark *) {
+  background-color: #f0f4f8 !important;
+}
+html.light main .border-white\/10:not(.preserve-dark *),
+html.light main .border-white\/15:not(.preserve-dark *),
+html.light main .border-white\/\[0\.06\]:not(.preserve-dark *),
+html.light main .border-white\/\[0\.08\]:not(.preserve-dark *),
+html.light aside .border-white\/10:not(.preserve-dark *),
+html.light aside .border-white\/15:not(.preserve-dark *) {
+  border-color: #e1e8f0 !important;
+}
+html.light header {
+  background-color: var(--header-bg) !important;
+  border-bottom-color: #e1e8f0 !important;
+}
+html.light header .text-white:not(.btn-primary):not(.keep-white) {
+  color: #172b4d !important;
+}
+html.light header .text-slate-400,
+html.light header .text-slate-300 {
+  color: #61738a !important;
+}
+html.light header .text-cyan-neon {
+  color: #0891b2 !important;
+}
+html.light header .bg-white\/\[0\.03\] {
+  background-color: #f0f4f8 !important;
+  border-color: #e1e8f0 !important;
+}
+
+/* Permanent dark cinematic wrapper for all 3D experiences */
+.preserve-dark {
+  background-color: #02060f;
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
+.cyber-grid-bg {
+  background-color: var(--bg-main);
+}
+
+html.dark .cyber-grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--normal) 6%, transparent) 0%, transparent 42%),
+    radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--alternative) 6%, transparent) 0%, transparent 44%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+html.dark select option {
+  background-color: #0c1526;
+  color: #f1f5f9;
+}
+
+html.light select option {
+  background-color: #ffffff;
+  color: #172b4d;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #172b4d !important;
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "generatedAt": "2026-12-19T09:22:28.039Z",
+  "datasetVersion": "synthetic-fog-v1.0",
+  "datasetSource": "Fog Mode generative simulator (no real-world NTES ground truth yet)",
+  "modelVersion": "mc-survival-2.0-dijkstra",
+  "realWorldValidated": false,
+  "seed": "fog-mode-bench-2026",
+  "numRuns": 120,
+  "fogFraction": 0.28,
+  "disclaimer": "SIMULATION CAVEAT: Metrics are measured against a synthetic generative simulator with known ground truth (seed published above). Simulator-based results validate inference and policy under the stated model, NOT real-world railway accuracy.",
+  "policies": [
+    {
+      "policyName": "Fog Mode (Probabilistic + Cost)",
+      "runs": 120,
+      "brierScore": 0.1272,
+      "logLoss": 0.447,
+      "ece": 0.1351,
+      "auc": 0.9319,
+      "reliabilityBins": [
+        {
+          "binCenter": 0.05,
+          "predictedMean": 0.014,
+          "observedFreq": 0.106,
+          "count": 66
+        },
+        {
+          "binCenter": 0.15,
+          "predictedMean": 0.144,
+          "observedFreq": 0.467,
+          "count": 15
+        },
+        {
+          "binCenter": 0.25,
+          "predictedMean": 0.219,
+          "observedFreq": 0.25,
+          "count": 4
+        },
+        {
+          "binCenter": 0.35,
+          "predictedMean": 0.316,
+          "observedFreq": 0.667,
+          "count": 3
+        },
+        {
+          "binCenter": 0.45,
+          "predictedMean": 0.45,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.55,
+          "predictedMean": 0.552,
+          "observedFreq": 0.75,
+          "count": 4
+        },
+        {
+          "binCenter": 0.65,
+          "predictedMean": 0.654,
+          "observedFreq": 1,
+          "count": 3
+        },
+        {
+          "binCenter": 0.75,
+          "predictedMean": 0.764,
+          "observedFreq": 1,
+          "count": 4
+        },
+        {
+          "binCenter": 0.85,
+          "predictedMean": 0.842,
+          "observedFreq": 1,
+          "count": 7
+        },
+        {
+          "binCenter": 0.95,
+          "predictedMean": 0.985,
+          "observedFreq": 1,
+          "count": 14
+        }
+      ],
+      "prAuc": 0.9524,
+      "precision": 0.72,
+      "recall": 1,
+      "missedAlertRate": 0,
+      "falseAlertRate": 0.3793,
+      "alertsPerJourneyMean": 1.29,
+      "alertsPerJourneyP95": 3,
+      "leadTimeMeanMin": 27.8,
+      "flapCountMean": 1.01,
+      "recoveryOptimalShare": 1
+    },
+    {
+      "policyName": "B0: 5-min Delay Threshold",
+      "runs": 120,
+      "brierScore": 0.2052,
+      "logLoss": 0.602,
+      "ece": 0.0458,
+      "auc": 0.6736,
+      "reliabilityBins": [
+        {
+          "binCenter": 0.05,
+          "predictedMean": 0.05,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.15,
+          "predictedMean": 0.15,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.25,
+          "predictedMean": 0.25,
+          "observedFreq": 0.289,
+          "count": 90
+        },
+        {
+          "binCenter": 0.35,
+          "predictedMean": 0.35,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.45,
+          "predictedMean": 0.45,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.55,
+          "predictedMean": 0.55,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.65,
+          "predictedMean": 0.65,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.75,
+          "predictedMean": 0.75,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.85,
+          "predictedMean": 0.8,
+          "observedFreq": 0.733,
+          "count": 30
+        },
+        {
+          "binCenter": 0.95,
+          "predictedMean": 0.95,
+          "observedFreq": 0,
+          "count": 0
+        }
+      ],
+      "prAuc": 0.725,
+      "precision": 0.6731,
+      "recall": 0.9722,
+      "missedAlertRate": 0.0278,
+      "falseAlertRate": 0.5862,
+      "alertsPerJourneyMean": 2.92,
+      "alertsPerJourneyP95": 4,
+      "leadTimeMeanMin": 23.9,
+      "flapCountMean": 0.47,
+      "recoveryOptimalShare": 1
+    },
+    {
+      "policyName": "B1: Deterministic Slack (5-min transfer)",
+      "runs": 120,
+      "brierScore": 0.1508,
+      "logLoss": 0.4805,
+      "ece": 0.1583,
+      "auc": 0.8472,
+      "reliabilityBins": [
+        {
+          "binCenter": 0.05,
+          "predictedMean": 0.05,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.15,
+          "predictedMean": 0.15,
+          "observedFreq": 0,
+          "count": 50
+        },
+        {
+          "binCenter": 0.25,
+          "predictedMean": 0.25,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.35,
+          "predictedMean": 0.35,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.45,
+          "predictedMean": 0.45,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.55,
+          "predictedMean": 0.55,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.65,
+          "predictedMean": 0.65,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.75,
+          "predictedMean": 0.75,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.85,
+          "predictedMean": 0.85,
+          "observedFreq": 0.686,
+          "count": 70
+        },
+        {
+          "binCenter": 0.95,
+          "predictedMean": 0.95,
+          "observedFreq": 0,
+          "count": 0
+        }
+      ],
+      "prAuc": 0.9329,
+      "precision": 0.9403,
+      "recall": 0.875,
+      "missedAlertRate": 0.125,
+      "falseAlertRate": 0,
+      "alertsPerJourneyMean": 1.67,
+      "alertsPerJourneyP95": 4,
+      "leadTimeMeanMin": 22.7,
+      "flapCountMean": 0.43,
+      "recoveryOptimalShare": 1
+    },
+    {
+      "policyName": "B2: Oracle (Upper Bound)",
+      "runs": 120,
+      "brierScore": 0.0001,
+      "logLoss": 0.0101,
+      "ece": 0.01,
+      "auc": 1,
+      "reliabilityBins": [
+        {
+          "binCenter": 0.05,
+          "predictedMean": 0.01,
+          "observedFreq": 0,
+          "count": 72
+        },
+        {
+          "binCenter": 0.15,
+          "predictedMean": 0.15,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.25,
+          "predictedMean": 0.25,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.35,
+          "predictedMean": 0.35,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.45,
+          "predictedMean": 0.45,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.55,
+          "predictedMean": 0.55,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.65,
+          "predictedMean": 0.65,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.75,
+          "predictedMean": 0.75,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.85,
+          "predictedMean": 0.85,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.95,
+          "predictedMean": 0.99,
+          "observedFreq": 1,
+          "count": 48
+        }
+      ],
+      "prAuc": 1,
+      "precision": 1,
+      "recall": 1,
+      "missedAlertRate": 0,
+      "falseAlertRate": 0,
+      "alertsPerJourneyMean": 0.6,
+      "alertsPerJourneyP95": 1,
+      "leadTimeMeanMin": 15,
+      "flapCountMean": 0.6,
+      "recoveryOptimalShare": 1
+    },
+    {
+      "policyName": "B3: Alert on Every Change",
+      "runs": 120,
+      "brierScore": 0.2207,
+      "logLoss": 0.6333,
+      "ece": 0.0642,
+      "auc": 0.6007,
+      "reliabilityBins": [
+        {
+          "binCenter": 0.05,
+          "predictedMean": 0.05,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.15,
+          "predictedMean": 0.15,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.25,
+          "predictedMean": 0.25,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.35,
+          "predictedMean": 0.35,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.45,
+          "predictedMean": 0.4,
+          "observedFreq": 0.346,
+          "count": 107
+        },
+        {
+          "binCenter": 0.55,
+          "predictedMean": 0.55,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.65,
+          "predictedMean": 0.65,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.75,
+          "predictedMean": 0.7,
+          "observedFreq": 0.846,
+          "count": 13
+        },
+        {
+          "binCenter": 0.85,
+          "predictedMean": 0.85,
+          "observedFreq": 0,
+          "count": 0
+        },
+        {
+          "binCenter": 0.95,
+          "predictedMean": 0.95,
+          "observedFreq": 0,
+          "count": 0
+        }
+      ],
+      "prAuc": 0.7169,
+      "precision": 0.6,
+      "recall": 1,
+      "missedAlertRate": 0,
+      "falseAlertRate": 1,
+      "alertsPerJourneyMean": 4,
+      "alertsPerJourneyP95": 4,
+      "leadTimeMeanMin": 25,
+      "flapCountMean": 0,
+      "recoveryOptimalShare": 1
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "thetaHiBase",
+      "value": "0.24 (sensitive)",
+      "missedAlertRate": 0,
+      "falseAlertRate": 0.4545,
+      "alertsPerJourney": 1.47,
+      "brierScore": 0.1447
+    },
+    {
+      "param": "thetaHiBase",
+      "value": "0.34 (default)",
+      "missedAlertRate": 0,
+      "falseAlertRate": 0.4545,
+      "alertsPerJourney": 1.47,
+      "brierScore": 0.1447
+    },
+    {
+      "param": "thetaHiBase",
+      "value": "0.46 (conservative)",
+      "missedAlertRate": 0,
+      "falseAlertRate": 0.4545,
+      "alertsPerJourney": 1.47,
+      "brierScore": 0.1447
+    },
+    {
+      "param": "stalenessKappa",
+      "value": "0.18 (low drift)",
+      "missedAlertRate": 0,
+      "falseAlertRate": 0.4545,
+      "alertsPerJourney": 1.43,
+      "brierScore": 0.145
+    },
+    {
+      "param": "stalenessKappa",
+      "value": "0.54 (high drift)",
+      "missedAlertRate": 0,
+      "falseAlertRate": 0.4545,
+      "alertsPerJourney": 1.48,
+      "brierScore": 0.1446
+    }
+  ]
+}
