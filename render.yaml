@@ -1,0 +1,22 @@
+# Render Blueprint — Standalone Fog Mode API Web Service (LOCAL_DEMO public demo)
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: fog-mode-api
+    runtime: node
+    plan: free
+    region: singapore # closest Render region to India (ap-south-1)
+    buildCommand: npm install --include=dev --legacy-peer-deps
+    startCommand: npm run start:api
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: RUNTIME_MODE
+        value: LOCAL_DEMO
+      - key: AWS_REGION
+        value: ap-south-1
+      # Set this in Render Dashboard to your exact Vercel domain (comma-separated if multiple)
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

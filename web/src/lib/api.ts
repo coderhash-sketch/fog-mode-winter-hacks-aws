@@ -21,7 +21,7 @@ import type {
   WhatIfScenario,
 } from '@fog-mode/core';
 
-const API_BASE = '/api';
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '') || '/api';
 
 export interface AuthSession {
   userId: string;
@@ -115,6 +115,17 @@ class ApiClient {
       throw new Error(msg);
     }
     return data as T;
+  }
+
+  getHealth() {
+    return this.request<{ ok: boolean; mode: string; executionMode: string; isRealAwsCloud: boolean; ts: string }>('/health');
+  }
+
+  injectEvent(rawEvent: unknown) {
+    return this.request<{ accepted: boolean; reason: string }>('/sim/inject-event', {
+      method: 'POST',
+      body: JSON.stringify({ rawEvent }),
+    });
   }
 
   demoLogin(userId: string, name?: string) {

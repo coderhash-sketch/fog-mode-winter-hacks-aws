@@ -221,7 +221,7 @@ export function App() {
 
   useEffect(() => {
     api.listScenarios().then((res) => setScenarios(res.scenarios)).catch(() => {});
-    fetch('/api/health').then((r) => r.json()).then((d) => {
+    api.getHealth().then((d) => {
       if (typeof d?.executionMode === 'string') setExecutionMode(d.executionMode);
     }).catch(() => {});
   }, []);

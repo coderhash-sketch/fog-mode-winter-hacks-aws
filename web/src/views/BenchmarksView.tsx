@@ -13,7 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { BenchmarkReport } from '@fog-mode/api-types';
-import { api } from '../lib/api';
+import { api, API_BASE } from '../lib/api';
 import { useTheme } from '../contexts/ThemeContext';
 
 export function BenchmarksView() {
@@ -81,7 +81,7 @@ export function BenchmarksView() {
             <Play className="h-3.5 w-3.5" />
             {loading ? 'Running...' : 'Re-run Benchmark'}
           </button>
-          <a href="/api/sim/benchmarks/svg" target="_blank" rel="noreferrer" className="btn-ghost">
+          <a href={`${API_BASE}/sim/benchmarks/svg`} target="_blank" rel="noreferrer" className="btn-ghost">
             <Download className="h-3.5 w-3.5" /> SVG Plot
           </a>
           {report && (

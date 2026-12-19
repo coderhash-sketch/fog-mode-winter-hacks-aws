@@ -81,49 +81,37 @@ export function JudgeModeView({
       if (sc.conflictTest) {
         const leg1 = res.journey.legs[0];
         const baseTs = new Date(Date.parse(res.journey.updatedAt) + 60_000).toISOString();
-        await fetch('/api/sim/inject-event', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Demo-User': 'meera' },
-          body: JSON.stringify({
-            rawEvent: {
-              source: 'source-alpha',
-              eventId: `judge-alpha-${Date.now()}`,
-              serviceId: leg1.serviceRef,
-              serviceDate: leg1.serviceDate ?? leg1.depart.slice(0, 10),
-              stopSeq: 2,
-              stopCode: res.journey.interchange,
-              kind: 'estimate',
-              time: leg1.arrive,
-              delaySec: 60,
-              platform: leg1.platform ?? 'P7',
-              status: 'on_time',
-              sourceTs: baseTs,
-              version: 10,
-              sourceQuality: 0.9,
-            },
-          }),
+        await api.injectEvent({
+          source: 'source-alpha',
+          eventId: `judge-alpha-${Date.now()}`,
+          serviceId: leg1.serviceRef,
+          serviceDate: leg1.serviceDate ?? leg1.depart.slice(0, 10),
+          stopSeq: 2,
+          stopCode: res.journey.interchange,
+          kind: 'estimate',
+          time: leg1.arrive,
+          delaySec: 60,
+          platform: leg1.platform ?? 'P7',
+          status: 'on_time',
+          sourceTs: baseTs,
+          version: 10,
+          sourceQuality: 0.9,
         });
-        await fetch('/api/sim/inject-event', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Demo-User': 'meera' },
-          body: JSON.stringify({
-            rawEvent: {
-              source: 'source-beta',
-              eventId: `judge-beta-${Date.now()}`,
-              serviceId: leg1.serviceRef,
-              serviceDate: leg1.serviceDate ?? leg1.depart.slice(0, 10),
-              stopSeq: 2,
-              stopCode: res.journey.interchange,
-              kind: 'estimate',
-              time: leg1.arrive,
-              delaySec: 780,
-              platform: leg1.platform ?? 'P7',
-              status: 'delayed',
-              sourceTs: baseTs,
-              version: 11,
-              sourceQuality: 0.9,
-            },
-          }),
+        await api.injectEvent({
+          source: 'source-beta',
+          eventId: `judge-beta-${Date.now()}`,
+          serviceId: leg1.serviceRef,
+          serviceDate: leg1.serviceDate ?? leg1.depart.slice(0, 10),
+          stopSeq: 2,
+          stopCode: res.journey.interchange,
+          kind: 'estimate',
+          time: leg1.arrive,
+          delaySec: 780,
+          platform: leg1.platform ?? 'P7',
+          status: 'delayed',
+          sourceTs: baseTs,
+          version: 11,
+          sourceQuality: 0.9,
         });
         const refreshed = await api.getJourney(res.journey.journeyId);
         extraNote = `Injected conflicting estimates (+1m vs +13m). Reconciliation contradiction flag: ${

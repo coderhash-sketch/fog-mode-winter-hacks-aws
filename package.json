@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "bench": "tsx packages/sim/src/cli.ts",
     "dev:api": "tsx services/journey-api/src/local-server.ts",
+    "start:api": "tsx services/journey-api/src/local-server.ts",
     "dev:web": "npm run dev --workspace=web",
     "dev": "node scripts/dev.mjs",
     "synth": "npm run synth --workspace=infra",
